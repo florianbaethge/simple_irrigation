@@ -1,5 +1,5 @@
 // Builds src/parity.ts alone, for tests/test_frontend_parity.py. Not part of
-// `npm run build`: nothing of this reaches the panel or the card.
+// `pnpm run build`: nothing of this reaches the panel or the card.
 import { nodeResolve } from "@rollup/plugin-node-resolve";
 import typescript from "@rollup/plugin-typescript";
 

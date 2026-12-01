@@ -55,14 +55,14 @@ def update_version(new_version: str | None = None) -> None:
     frontend = COMPONENT / "frontend"
     try:
         result = subprocess.run(
-            ["npm", "run", "build"], cwd=frontend, capture_output=True, text=True
+            ["pnpm", "run", "build"], cwd=frontend, capture_output=True, text=True
         )
         if result.returncode == 0:
             print("Rebuilt frontend with new version")
         else:
             print(f"Warning: Frontend build failed: {result.stderr}")
     except FileNotFoundError:
-        print("Warning: npm not found, skipping frontend build")
+        print("Warning: pnpm not found, skipping frontend build")
 
 
 if __name__ == "__main__":

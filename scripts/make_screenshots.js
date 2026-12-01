@@ -11,7 +11,7 @@
  *   - A sandbox HA reachable at HA_URL with a Simple Irrigation entry that has a
  *     few zones and schedule cycles configured.
  *   - Google Chrome installed (override with CHROME_PATH).
- *   - npm i puppeteer-core   (run inside scripts/)
+ *   - pnpm install           (run inside scripts/; installs puppeteer-core)
  *
  * Usage:
  *   HA_URL=http://localhost:8123 \

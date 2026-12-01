@@ -179,19 +179,19 @@ logger:
 ```bash
 # Panel and Lovelace card (from repo root) — one build produces both bundles
 cd custom_components/simple_irrigation/frontend
-npm ci
-npm run build
+pnpm install --frozen-lockfile
+pnpm run build
 cd ../../..
 
 # Python tests. One of them builds the panel's schedule logic on its own and
-# holds it against the Python side under Node; without Node and `npm ci` it is
+# holds it against the Python side under Node; without Node and `pnpm install` it is
 # skipped locally (and fails in CI, where it must not go missing).
 pip install -r requirements_test.txt
 pytest tests/
 
 # Regenerate screenshots against a running sandbox (headers of both scripts
 # list what the sandbox needs)
-cd scripts && npm i && cd ..
+cd scripts && pnpm install --frozen-lockfile && cd ..
 
 # Panel tabs and dialogs
 HA_URL=http://localhost:8123 HA_TOKEN=<long-lived-token> SI_ENTRY=<config-entry-id> \

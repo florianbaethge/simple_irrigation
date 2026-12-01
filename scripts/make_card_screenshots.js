@@ -15,7 +15,7 @@
  *     whose views hold the card in the configurations listed in SHOTS below
  *     (view path + index of the card among that view's Simple Irrigation cards).
  *   - Google Chrome installed (override with CHROME_PATH).
- *   - npm i puppeteer-core   (run inside scripts/)
+ *   - pnpm install           (run inside scripts/; installs puppeteer-core)
  *
  * Usage:
  *   HA_URL=http://localhost:8123 \

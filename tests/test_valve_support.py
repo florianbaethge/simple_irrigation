@@ -1,7 +1,5 @@
 """Direct tests for valve support constants and logic."""
 
-import pytest
-
 
 def test_output_entity_domains_includes_valve():
     """Test that OUTPUT_ENTITY_DOMAINS includes valve."""

@@ -19,7 +19,6 @@ from custom_components.simple_irrigation.const import RUN_STATE_RUNNING
 from custom_components.simple_irrigation.models import (
     Installation,
     RunState,
-    ScheduleSlot,
     Zone,
     parse_supply_lead,
 )

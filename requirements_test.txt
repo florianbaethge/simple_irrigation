@@ -1,2 +1,4 @@
-pytest>=8.0.0
-pytest-homeassistant-custom-component>=0.12.0
+# The official Home Assistant test harness; its version is the HA version it tests against.
+# It pins pytest, pytest-asyncio and freezegun itself. The minimum-HA leg is in ci.yml.
+pytest-homeassistant==2026.12.0
+ruff==0.17.6

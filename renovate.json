@@ -1,0 +1,135 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard",
+    ":disableRateLimiting"
+  ],
+  "timezone": "Europe/Berlin",
+  "schedule": [
+    "before 6am on monday"
+  ],
+  "labels": [
+    "dependencies"
+  ],
+  "prConcurrentLimit": 6,
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "schedule": [
+      "at any time"
+    ],
+    "labels": [
+      "security"
+    ]
+  },
+  "pip_requirements": {
+    "managerFilePatterns": [
+      "/(^|/)requirements[\\w.-]*\\.txt$/"
+    ]
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "before 6am on the first day of the month"
+    ],
+    "automerge": true
+  },
+  "packageRules": [
+    {
+      "description": "Majors wait for approval on the Dependency Dashboard.",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
+      "description": "TypeScript 7 has no classic compiler API; @rollup/plugin-typescript and typescript-eslint (<6.1) do not support it yet.",
+      "matchPackageNames": [
+        "typescript"
+      ],
+      "allowedVersions": "<7"
+    },
+    {
+      "description": "Build, lint and test tooling: one PR, merged when CI is green.",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchDepTypes": [
+        "devDependencies"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "frontend tooling",
+      "automerge": true
+    },
+    {
+      "description": "Runtime packages are bundled into the committed dist; review them and rebuild at the next release.",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchDepTypes": [
+        "dependencies"
+      ],
+      "groupName": "frontend runtime",
+      "automerge": false
+    },
+    {
+      "description": "pnpm itself (packageManager field).",
+      "matchPackageNames": [
+        "pnpm"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "automerge": true
+    },
+    {
+      "description": "Python test tooling not pinned by the harness (ruff and the like). pytest and freezegun come exactly pinned with pytest-homeassistant and are not listed in requirements files.",
+      "matchManagers": [
+        "pip_requirements"
+      ],
+      "matchPackageNames": [
+        "!pytest-homeassistant",
+        "!pytest-homeassistant-custom-component",
+        "!pytest",
+        "!freezegun"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "python test tooling",
+      "automerge": true
+    },
+    {
+      "description": "GitHub Actions.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "groupName": "GitHub Actions",
+      "automerge": true
+    },
+    {
+      "description": "New Home Assistant release in the test harness (calendar versions, so every HA release counts as major): merged when the tests pass against it.",
+      "matchManagers": [
+        "pip_requirements"
+      ],
+      "matchPackageNames": [
+        "pytest-homeassistant",
+        "pytest-homeassistant-custom-component"
+      ],
+      "groupName": "Home Assistant test harness",
+      "automerge": true,
+      "dependencyDashboardApproval": false
+    }
+  ]
+}

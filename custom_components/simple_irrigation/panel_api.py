@@ -58,7 +58,7 @@ from .cycle import (
     normalize_start_times,
 )
 from .runtime import ScheduleSlotRunError, ZoneManualRunError, ZoneStopError
-from .scheduler import compute_next_runs, phases_for_slot
+from .scheduler import compute_next_runs
 from .season import next_slot_fire
 from .time_util import parse_hh_mm
 from .validation import (

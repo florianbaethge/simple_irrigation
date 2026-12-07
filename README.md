@@ -186,7 +186,8 @@ cd ../../..
 # Python tests. One of them builds the panel's schedule logic on its own and
 # holds it against the Python side under Node; without Node and `pnpm install` it is
 # skipped locally (and fails in CI, where it must not go missing).
-pip install -r requirements_test.txt
+pip install -r requirements_test.txt   # needs Python 3.14.2 or newer
+ruff check .
 pytest tests/
 
 # Regenerate screenshots against a running sandbox (headers of both scripts

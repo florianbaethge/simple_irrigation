@@ -210,7 +210,6 @@ class IrrigationScheduler:
                 )
                 return
 
-            inst = self.coordinator.installation
             rs = self.coordinator.run_state
             tz = dt_util.get_time_zone(self.hass.config.time_zone)
             if tz is None:

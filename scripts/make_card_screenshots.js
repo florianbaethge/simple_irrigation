@@ -16,14 +16,15 @@
  *     (view path + index of the card among that view's Simple Irrigation cards).
  *   - Google Chrome installed (override with CHROME_PATH).
  *   - pnpm install           (run inside scripts/; installs puppeteer-core)
+ *   - Node 22.12 or newer
  *
  * Usage:
  *   HA_URL=http://localhost:8123 \
  *   HA_TOKEN=<long-lived-access-token> \
  *   node scripts/make_card_screenshots.js [outDir]
  */
-const path = require("path");
-const puppeteer = require("puppeteer-core");
+import path from "node:path";
+import puppeteer from "puppeteer-core";
 
 const CHROME =
   process.env.CHROME_PATH ||
@@ -31,7 +32,7 @@ const CHROME =
 const BASE = process.env.HA_URL || "http://localhost:8123";
 const TOKEN = process.env.HA_TOKEN;
 const DASH = process.env.SI_DASHBOARD || "si-card";
-const OUT = process.argv[2] || path.join(__dirname, "..", "screenshots");
+const OUT = process.argv[2] || path.join(import.meta.dirname, "..", "screenshots");
 
 if (!TOKEN) {
   console.error("Set HA_TOKEN (see header comment).");
@@ -181,7 +182,7 @@ async function shootEditor(page, view, file) {
 (async () => {
   const browser = await puppeteer.launch({
     executablePath: CHROME,
-    headless: "new",
+    headless: true,
     args: ["--hide-scrollbars", "--force-color-profile=srgb"],
   });
   const page = await browser.newPage();

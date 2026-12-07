@@ -12,6 +12,7 @@
  *     few zones and schedule cycles configured.
  *   - Google Chrome installed (override with CHROME_PATH).
  *   - pnpm install           (run inside scripts/; installs puppeteer-core)
+ *   - Node 22.12 or newer
  *
  * Usage:
  *   HA_URL=http://localhost:8123 \
@@ -22,8 +23,8 @@
  * The config-entry id is the ULID in the panel URL:
  *   /simple-irrigation/<SI_ENTRY>/overview
  */
-const path = require("path");
-const puppeteer = require("puppeteer-core");
+import path from "node:path";
+import puppeteer from "puppeteer-core";
 
 const CHROME =
   process.env.CHROME_PATH ||
@@ -31,7 +32,7 @@ const CHROME =
 const BASE = process.env.HA_URL || "http://localhost:8123";
 const TOKEN = process.env.HA_TOKEN;
 const ENTRY = process.env.SI_ENTRY;
-const OUT = process.argv[2] || path.join(__dirname, "..", "screenshots");
+const OUT = process.argv[2] || path.join(import.meta.dirname, "..", "screenshots");
 
 if (!TOKEN || !ENTRY) {
   console.error("Set HA_TOKEN and SI_ENTRY (see header comment).");
@@ -147,7 +148,7 @@ async function gotoTab(page, tab, view, w = 1180, h = 1100) {
 (async () => {
   const browser = await puppeteer.launch({
     executablePath: CHROME,
-    headless: "new",
+    headless: true,
     args: ["--no-sandbox", "--disable-gpu", "--force-color-profile=srgb"],
   });
   const page = await browser.newPage();

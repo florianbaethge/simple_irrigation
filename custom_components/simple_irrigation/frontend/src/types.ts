@@ -1,9 +1,9 @@
-import type { HassConfig, HassEntities } from "home-assistant-js-websocket";
+import type { HassConfig, HassEntityStates } from "home-assistant-js-websocket";
 
 /** Minimal hass shape for the custom panel. */
 export interface HomeAssistant {
   auth?: { data?: { user?: { is_admin?: boolean } } };
-  states: HassEntities;
+  states: HassEntityStates;
   config?: HassConfig;
   /** User profile (Language & region): time/date format, time zone display preference. */
   locale?: {
